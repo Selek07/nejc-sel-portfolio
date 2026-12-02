@@ -255,6 +255,11 @@ section{position:relative}
 .wp-bgtitle{position:absolute;z-index:0;left:50%;top:var(--bgTop,18%);white-space:nowrap;pointer-events:none;
   font-family:var(--display);font-weight:800;font-size:clamp(70px,15vw,230px);letter-spacing:-.05em;line-height:1;
   color:rgba(255,255,255,.07);transform:translate(-50%,-50%);font-size:clamp(96px,20vw,330px)}
+/* speed reveal: faint at rest, near-solid white when dragged fast; letters spread and lean with the drag */
+.wp-bgtitle{--g:0;--gd:0;color:rgba(255,255,255,calc(.07 + var(--g) * .86));
+  letter-spacing:calc(-.05em + var(--g) * .09em);
+  transform:translate(-50%,-50%) skewX(calc(var(--g) * var(--gd) * -9deg)) scale(calc(1 + var(--g) * .03));
+  text-shadow:0 0 calc(var(--g) * 60px) rgba(255,255,255,calc(var(--g) * .18));will-change:transform}
 .wp-caption{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}
 .wp-num{grid-row:span 3;font-family:var(--display);font-weight:800;font-size:clamp(44px,5vw,72px);line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
 .warp.dragging .wp-canvas{cursor:grabbing}

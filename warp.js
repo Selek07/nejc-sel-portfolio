@@ -304,6 +304,34 @@
   let raf = 0, visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(root);
   function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+
+  /* ---------- "SELEK" lights up with speed (drag/swipe, or a fast page scroll) ---------- */
+  let spd = 0, glow = 0, glowIn = 0, glowDir = 0, gRaf = 0, gLast = 0, lastSY = scrollY, lastST = performance.now();
+  const pushGlow = (v, dir) => {
+    if (reduce || !bgTitle) return;
+    if (v > glowIn) glowIn = v;
+    if (dir) glowDir += (dir - glowDir) * 0.25;
+    if (!gRaf) { gLast = performance.now(); gRaf = requestAnimationFrame(glowLoop); }
+  };
+  function glowLoop(t) {
+    gRaf = 0;
+    const dt = Math.min(0.05, Math.max(1 / 60, (t - gLast) / 1000)); gLast = t;   // rAF time can trail now()
+    if (glowIn > glow) glow += (glowIn - glow) * Math.min(1, dt * 14);   // fast rise
+    else glow = Math.max(glowIn, glow - dt * 2);                       // back to faint in ~0.5 s
+    glowIn = 0;
+    glowDir *= Math.pow(0.2, dt);
+    bgTitle.style.setProperty('--g', glow.toFixed(3));
+    bgTitle.style.setProperty('--gd', glowDir.toFixed(3));
+    if (glow > 0.002) gRaf = requestAnimationFrame(glowLoop);
+    else { glow = 0; bgTitle.style.setProperty('--g', '0'); }
+  }
+  addEventListener('scroll', () => {
+    const now = performance.now(), dy = scrollY - lastSY, dt = Math.max(8, now - lastST);
+    lastSY = scrollY; lastST = now;
+    if (!visible) return;
+    const sp = Math.abs(dy) / dt;                                      // px per ms
+    if (sp > 2.2) pushGlow(Math.min(0.5, (sp - 2.2) / 6), 0);           // fast scroll only, and only "a bit"
+  }, { passive: true });
   const t0 = performance.now();
   function frame(t) {
     raf = 0;
@@ -311,6 +339,9 @@
     current += (target - current) * k;
     const dv = current - lastCur; lastCur = current;
     vel += (Math.max(-70, Math.min(70, dv * 2.2)) - vel) * 0.2;
+    // speed in cards per frame: a normal one-card step peaks near 0.085, so only real flicks light it up
+    spd += (Math.abs(dv) / (STEP || 1) - spd) * 0.3;
+    if (spd > 0.09) pushGlow(Math.min(1, (spd - 0.09) / 0.08), Math.sign(dv));
     const time = (t - t0) / 1000;
 
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
