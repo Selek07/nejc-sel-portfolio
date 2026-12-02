@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nejc Šel | Portfolio</title>
+<meta name="description" content="Nejc Šel: 3D web experiences, architectural previs, drone cinematography and AI visuals. CTO & founder of Nortpeak Technologies.">
+<link rel="preload" href="fonts/sg-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=54">
+<link rel="stylesheet" href="intro.css?v=32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230a0a0b'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' fill='%23fff' text-anchor='middle'%3EN%C5%A0%3C/text%3E%3Ccircle cx='50' cy='40' r='4' fill='%238b3fd9'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+
+<!-- ============ WELCOME INTRO ============ -->
+<section class="intro" id="intro" aria-label="Welcome to Nejc Šel's portfolio">
+  <div class="intro-grid" aria-hidden="true"></div>
+  <div class="intro-center">
+    <div class="intro-icons" aria-hidden="true">
+      <span style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+      <span style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></span>
+      <span style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span>
+    </div>
+    <p class="intro-title">
+      <span class="ln"><span class="w" style="--i:0">Welcome</span> <span class="w" style="--i:1">to</span> <span class="w" style="--i:2">my</span></span>
+      <span class="ln"><span class="w accent" style="--i:3">Portfolio</span> <span class="w" style="--i:4">Website</span></span>
+    </p>
+    <div class="intro-pill"><i></i>Nejc Šel · Web &amp; 3D Developer</div>
+  </div>
+  <div class="intro-wire" id="introWire" aria-hidden="true"><i class="bolt l"></i><i class="bolt r"></i></div>
+  <a class="intro-hint" href="#hero" aria-label="Scroll to the next section">
+    <span class="mouse" aria-hidden="true"></span>
+    <span class="desk">Scroll down</span><span class="touch">Swipe up</span>
+  </a>
+</section>
+
+
+<!-- ============ SCROLL CUE (fixed to the bottom of the screen) ============ -->
+<a class="scroll-cue" id="scrollCue" href="#hero" aria-label="Scroll down"><span class="mouse"></span><span>Scroll</span></a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="Nejc Šel, home">
+      <span class="avatar"><span>NŠ</span></span><span class="brand-text">NŠ<b>.</b></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#journey">Journey</a>
+      <a href="#stack">Stack</a>
+      <a href="#process">Process</a>
+    </nav>
+    <a href="#contact" class="btn-talk">Let's talk
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-orbs"><i></i><i></i><i></i></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="wrap hero-inner" id="heroInner">
+    <div class="hero-copy">
+      <span class="badge"><i></i>Available for new projects · 2026</span>
+      <h1 class="hero-title"><span class="ln">Nejc Šel<span class="dot">.</span></span></h1>
+      <p class="hero-sub">
+        I build
+        <span class="rotator" id="rotator" aria-live="polite"><span class="rw">3D websites</span></span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="bio">Interactive 3D websites, practical web tools for small businesses, architectural previs on real drone footage and short-form video. Code, Blender, a drone and AI all go into the same pipeline. CTO &amp; founder of Nortpeak Technologies.</p>
+      <div class="chips">
+        <span class="chip">Three.js</span><span class="chip">Blender</span><span class="chip">Drone</span><span class="chip">AI Video</span><span class="chip">Firebase</span>
+      </div>
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary"><span>Work Together</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#featured" class="btn btn-ghost"><span>View Projects</span></a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>9</b><small>Projects in 2026</small></li>
+        <li><b>86</b><small>Apartments in 3D</small></li>
+        <li><b>3</b><small>Live sites</small></li>
+      </ul>
+    </div>
+
+    <div class="badge-stage" id="badgeStage">
+      <svg class="lanyard" id="lanyard" aria-hidden="true">
+        <defs>
+          <linearGradient id="strapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c1c1f"/><stop offset="1" stop-color="#3a3a40"/>
+          </linearGradient>
+        </defs>
+        <path id="strap" class="strap" d=""/>
+        <path id="strapEdge" class="strap-edge" d=""/>
+        <g id="ringG"><circle class="ring-shadow" r="10" cx="0" cy="1.5"/><circle class="ring" r="9"/><rect class="ring-clamp" x="-5" y="-4" width="10" height="8" rx="2"/></g>
+        <text class="strap-text"><textPath href="#strap" startOffset="8%">NORTPEAK · WEB &amp; 3D · NORTPEAK · WEB &amp; 3D · NORTPEAK</textPath></text>
+      </svg>
+      <div class="idcard" id="idcard" role="img" aria-label="Access pass: Web and 3D Developer, Nortpeak. Drag it to swing.">
+        <span class="id-clip" aria-hidden="true"></span>
+        <div class="id-body">
+                    <div class="id-top"><span class="id-label">Access pass</span><span class="id-chip"></span></div>
+          <div class="id-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 37 L22 10 L31 22 L41 6 L61 37 Z"/><path d="M36 14 L41 6 L46 14" /><path d="M17 17 L22 10 L26 16"/></svg>
+          </div>
+          <div class="id-name">Web &amp; 3D<br>Developer</div>
+          <div class="id-rows">
+            <div><small>STUDIO</small><b>Nortpeak</b></div>
+            <div><small>ACCESS</small><b>All areas</b></div>
+          </div>
+          <div class="id-foot"><span class="barcode" aria-hidden="true"><i style="--w:3px"></i><i style="--w:1px"></i><i style="--w:2px"></i><i style="--w:1px"></i><i style="--w:3px"></i><i style="--w:2px"></i><i style="--w:1px"></i><i style="--w:1px"></i><i style="--w:3px"></i><i style="--w:1px"></i><i style="--w:2px"></i><i style="--w:3px"></i><i style="--w:1px"></i><i style="--w:2px"></i><i style="--w:1px"></i><i style="--w:1px"></i><i style="--w:3px"></i><i style="--w:2px"></i><i style="--w:1px"></i><i style="--w:2px"></i><i style="--w:1px"></i><i style="--w:3px"></i><i style="--w:1px"></i><i style="--w:1px"></i><i style="--w:2px"></i><i style="--w:3px"></i><i style="--w:1px"></i><i style="--w:2px"></i></span><span class="id-no">ID 2026·07</span></div>
+        </div>
+      </div>
+      <span class="drag-hint" id="dragHint">grab &amp; drag</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ ABOUT: pinned scroll scene ============ -->
+<!-- Scroll drives it: "ABOUT ME" splits apart, the card grows to fill the screen, then the About text appears. -->
+<section class="ax" id="about" aria-label="About">
+  <div class="ax-sticky">
+    <img class="ax-sky" id="axSky" src="assets/about-sky.webp" alt="" aria-hidden="true" decoding="async">
+    <div class="ax-dim" id="axDim" aria-hidden="true"></div>
+
+    <div class="ax-card" id="axCard" aria-hidden="true">
+      <div class="ax-room" id="axRoom">
+        <img class="ax-roomimg" src="assets/about-beam.webp" alt="" decoding="async">
+        <canvas class="ax-dust" id="axDust"></canvas>
+      </div>
+      <div class="ax-cardshade"></div>
+    </div>
+
+    <h2 class="ax-title" id="axTitle" aria-hidden="true"><span class="ax-a">ABOUT</span><span class="ax-m">ME</span></h2>
+
+    <div class="ax-shade" id="axShade" aria-hidden="true"></div>
+    <div class="ax-content" id="axContent">
+      <span class="eyebrow">About</span>
+      <h2 class="about-title">I turn real places, plans and problems into things people can <span class="violet-text">use.</span></h2>
+      <p>I'm Nejc, a web and 3D developer from Slovenia and the CTO and co-founder of Nortpeak Technologies. Most of my work starts with something real: a building that's for sale, a workshop that needs to price its cuts, a plot of land seen from a drone.</p>
+      <p class="ax-p2">From there I build what the job needs: an interactive 3D site, a small production tool, a previs in Blender or a short video edit. Code, Blender, a drone and AI tools all sit in one pipeline, so I can take a project from the first flight to the live link.</p>
+      <dl class="ax-facts">
+        <div><dt>Based in</dt><dd>Slovenia</dd></div>
+        <div><dt>Role</dt><dd>CTO &amp; co-founder, Nortpeak</dd></div>
+        <div><dt>Focus</dt><dd>Web · 3D · Drone · AI visuals</dd></div>
+        <div><dt>Status</dt><dd><i class="live"></i>Open to new projects</dd></div>
+      </dl>
+      <a class="about-link" href="#featured">See selected projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT: what I do ============ -->
+<section class="about-more" id="about-more">
+  <div class="wrap">
+    <div class="pillars">
+      <article class="pillar reveal">
+        <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+        <h3>Build</h3>
+        <p>Interactive websites and web tools that do a real job, from a 3D apartment configurator to a pricing tool for a laser workshop.</p>
+        <small>Three.js · TypeScript · Firebase</small>
+      </article>
+      <article class="pillar reveal">
+        <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></span>
+        <h3>Visualise</h3>
+        <p>3D previs and AI imagery that show a building or a garden before it exists, matched to real footage and real plans.</p>
+        <small>Blender · Python · Higgsfield</small>
+      </article>
+      <article class="pillar reveal">
+        <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span>
+        <h3>Capture</h3>
+        <p>Drone footage, surveys and short-form video, shot and edited for people who need it to look right and arrive on time.</p>
+        <small>DJI · Premiere Pro · MediaMTX</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED ============ -->
+<section class="featured" id="featured">
+  <div class="wrap">
+    <div class="featured-head reveal">
+      <span class="eyebrow">Featured</span>
+      <h2 class="section-title">Selected <span class="violet-text">Projects</span></h2>
+    </div>
+  </div>
+  <div class="warp" id="warp" tabindex="0" aria-roledescription="carousel" aria-label="Selected projects. Drag sideways or use the arrow keys.">
+    <div class="wp-bgtitle" aria-hidden="true">SELEK</div>
+    <canvas class="wp-canvas" aria-hidden="true"></canvas>
+    <div class="wp-bar wrap">
+      <div class="wp-caption" aria-live="polite">
+        <span class="wp-num" aria-hidden="true"></span>
+        <b class="wp-title"></b>
+        <span class="wp-sub"></span>
+        <span class="wp-count"></span>
+      </div>
+      <div class="wp-ctrl">
+        <span class="wp-hint">Drag to explore</span>
+        <button class="wp-prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="wp-next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="wp-link" href="#"></a>
+      </div>
+    </div>
+    <div class="wp-progress wrap"><i></i></div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="work-intro reveal">
+      <div>
+        <span class="eyebrow">Selected Work</span>
+        <h2 class="section-title" style="margin-top:12px">Built &amp; <span class="violet-text">Delivered</span></h2>
+      </div>
+      <p>Client work and my own products from 2026: an interactive sales site, a production tool for a CNC laser shop, AI visualisation, campaign video, a studio website and aerial work.</p>
+    </div>
+
+    <div class="wlist">
+
+      <article class="wcard reveal">
+        <div class="wmedia"><img src="assets/nv-hero.jpg" alt="Novi vrtovi website hero: photoreal building with a floor picker" loading="lazy"></div>
+        <div class="wbody">
+          <div class="meta"><span class="chip">Featured · Web 3D</span><span class="year">NOV – DEC 2026</span></div>
+          <h3>Novi vrtovi · Blok B</h3>
+          <div class="sub">Interactive 3D apartment configurator</div>
+          <p>A sales website pitched to the developer Novogradnje Maribor. A photo of the building opens into a 3D model seen from the same camera angle. Pick a floor, see every apartment drawn on its real plan, then open an apartment card with an AI interior render, plan, gallery and enquiry form.</p>
+          <ul>
+            <li>All 86 apartments, with walls taken from the real floor plans by a Python pipeline</li>
+            <li>Camera-matched transition from photo to 3D, with GSAP fly-throughs between levels</li>
+            <li>Slovenian &amp; English, light &amp; evening theme, built for phones as well as desktop</li>
+          </ul>
+          <div class="tools"><span>Three.js</span><span>TypeScript</span><span>Vite</span><span>GSAP</span><span>Python</span><span>Nano Banana Pro</span></div>
+          <div class="links">
+            <a href="https://selek07.github.io/novi-vrtovi-blok-b/" target="_blank" rel="noopener">Live demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="ghost" href="https://github.com/Selek07/novi-vrtovi-blok-b" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="wcard reveal">
+        <div class="wmedia dark"><img src="assets/kalkulator.jpg" alt="Wood calculator: three DXF parts auto-nested on the laser bed, with area and material cost" loading="lazy"></div>
+        <div class="wbody">
+          <div class="meta"><span class="chip">Web Tool · Small Business</span><span class="year">SEP 2026</span></div>
+          <h3>Wood Usage Calculator</h3>
+          <div class="sub">Wood &amp; profit calculator for a CNC laser shop</div>
+          <p>A production tool for a laser-cutting wood workshop that sells custom cake toppers. Drop in DXF files and the app measures each part, nests them on the laser bed and works out the material cost, sale price, tax and net profit. Customer orders arrive in the same app.</p>
+          <ul>
+            <li>DXF parser (lines, polylines, arcs, splines), drag-and-drop layout, auto-nesting and DXF export</li>
+            <li>Public order page for toppers: templates, wishes, reference images and a rough price</li>
+            <li>Order inbox with quote replies, design previews and charts of the last 30 days</li>
+            <li>Login-protected and installable on a phone as a PWA</li>
+          </ul>
+          <div class="tools"><span>JavaScript</span><span>Firebase</span><span>Firestore</span><span>EmailJS</span><span>Chart.js</span><span>PWA</span></div>
+          <div class="links">
+            <a href="https://selek07.github.io/Selek07-Ligis-profit-kalkulator-/narocilo/" target="_blank" rel="noopener">Order page
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="ghost" href="https://github.com/Selek07/Selek07-Ligis-profit-kalkulator-" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="wcard reveal">
+        <div class="wmedia">
+          <div class="ba" style="--pos:50%">
+            <img class="ba-after" src="assets/house-summer.jpg" alt="The same house, finished by AI: lawn, pool and paving in summer" loading="lazy">
+            <div class="ba-before"><img src="assets/house-raw.jpg" alt="Newly built house on a bare plot, raw drone shot" loading="lazy"></div>
+            <span class="ba-tag l">RAW DRONE</span><span class="ba-tag r">AI · SUMMER</span>
+            <div class="ba-themes" role="group" aria-label="AI version"><button type="button" class="on" data-src="assets/house-summer.jpg" data-tag="AI · SUMMER">Summer</button><button type="button" data-src="assets/house-winter.jpg" data-tag="AI · WINTER">Winter</button></div>
+            <span class="ba-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+          </div>
+        </div>
+        <div class="wbody">
+          <div class="meta"><span class="chip">AI Visualisation</span><span class="year">OCT 2026</span></div>
+          <h3>New Build → Finished Home</h3>
+          <div class="sub">Drone orbit + AI landscape finish</div>
+          <p>A newly built house, filmed from the air while the plot was still bare earth and pallets. From the same camera path, AI generation produced the finished home: lawn, pool, terrace, paving and planting. The owners could see the result before landscaping began, in summer and in winter. Drag the slider to compare the raw shot with each version.</p>
+          <ul>
+            <li>Orbit, pool and quickshot passes filmed on a DJI drone</li>
+            <li>Higgsfield generations matched to the real orbit and stitched into one seamless move</li>
+            <li>Several design options (pool, terrace with fire pit, paved garden) cut into one edit</li>
+          </ul>
+          <div class="tools"><span>DJI</span><span>Higgsfield</span><span>Seedance 2.0</span><span>Premiere Pro</span></div>
+        </div>
+      </article>
+
+      <article class="wcard reveal">
+        <div class="wmedia contain"><img src="assets/lista-logo.jpg" alt="List for Videm Municipality logo" loading="lazy"></div>
+        <div class="wbody">
+          <div class="meta"><span class="chip">Video · Short-form</span><span class="year">NOV 2026</span></div>
+          <h3>List for Videm Municipality</h3>
+          <div class="sub">Local election Q&amp;A video series</div>
+          <p>A series of vertical Q&amp;A videos for a local candidate list. Each candidate answers residents' questions on location around the municipality. Cut for Reels and TikTok, with punchy animated captions, branded lower thirds and an end card in the list's colours.</p>
+          <ul>
+            <li>8 candidate videos, shot and edited on a fast turnaround</li>
+            <li>Captions, sound clean-up and a colour grade that stays consistent across shoots</li>
+          </ul>
+          <div class="tools"><span>Premiere Pro</span><span>Captions</span><span>Colour</span><span>Vertical 9:16</span></div>
+        </div>
+      </article>
+
+      <article class="wcard reveal">
+        <div class="wmedia"><img src="assets/nortpeak-site.jpg" alt="Nortpeak website hero: Software built to reach the summit" loading="lazy" style="object-position:0 0"></div>
+        <div class="wbody">
+          <div class="meta"><span class="chip">Web · Brand · Founder</span><span class="year">NOV 2026 – NOW</span></div>
+          <h3>Nortpeak Technologies</h3>
+          <div class="sub">CTO &amp; founder · studio website &amp; brand</div>
+          <p>A digital studio I co-founded, where I lead the technical side. I built the studio website (glass cards, project carousel, mountain-blue palette) and designed the wordmark and the team's animated HTML email signatures, which work in every mail client.</p>
+          <div class="tools"><span>JavaScript</span><span>HTML/CSS</span><span>Brand</span><span>HTML email</span><span>Animation</span></div>
+          <div class="links">
+            <a href="https://selek07.github.io/norpeak-website/" target="_blank" rel="noopener">Website
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="ghost" href="https://nortpeak.com" target="_blank" rel="noopener">nortpeak.com
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="wcard reveal">
+        <div class="wmedia"><img src="assets/telovadnica-drone.jpg" alt="Aerial view of a school campus with running track and football pitch" loading="lazy"></div>
+        <div class="wbody">
+          <div class="meta"><span class="chip">Aerial · Live</span><span class="year">OCT 2026</span></div>
+          <h3>Aerial &amp; Drone Stream</h3>
+          <div class="sub">Drone cinematography, surveys, live video</div>
+          <p>Aerial work for local clients: school and campus flyovers, homes and businesses, and a road survey covering five locations in one day. For live jobs I set up a low-latency stream from the drone to any browser, running on a self-hosted media server.</p>
+          <ul>
+            <li>Property, insurance-office and school shoots, with photos and edited clips</li>
+            <li>Road condition survey: 5 locations, each clip time-stamped</li>
+            <li>Self-hosted RTMP → WebRTC/HLS relay with MediaMTX and auto TLS</li>
+          </ul>
+          <div class="tools"><span>DJI</span><span>MediaMTX</span><span>Premiere Pro</span><span>Photo</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="bar"></span><h2>Journey · 2026</h2></div>
+    <div class="yearbar reveal" aria-label="2026 at a glance, click a month to jump">
+      <div class="yr-track"><div class="yr-month"><i></i><span>JAN</span></div><div class="yr-month"><i></i><span>FEB</span></div><div class="yr-month"><i></i><span>MAR</span></div><button class="yr-month on" data-target="j-apr" style="--n:1"><i></i><span>APR</span></button><button class="yr-month on" data-target="j-apr" style="--n:1"><i></i><span>MAY</span></button><div class="yr-month"><i></i><span>JUN</span></div><div class="yr-month"><i></i><span>JUL</span></div><button class="yr-month on" data-target="j-aug" style="--n:1"><i></i><span>AUG</span></button><button class="yr-month on" data-target="j-sep" style="--n:1"><i></i><span>SEP</span></button><button class="yr-month on" data-target="j-oct" style="--n:1"><i></i><span>OCT</span></button><button class="yr-month on" data-target="j-nov" style="--n:4"><i></i><span>NOV</span></button><button class="yr-month on" data-target="j-dec" style="--n:1"><i></i><span>DEC</span></button></div>
+      <div class="yr-stats">
+        <div><b>9</b><small>PROJECTS</small></div>
+        <div><b>4</b><small>CLIENT FIELDS</small></div>
+        <div><b>3</b><small>LIVE SITES</small></div>
+        <div><b>1</b><small>STUDIO FOUNDED</small></div>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-row now reveal" id="j-dec">
+        <div class="tl-date"><span>NOV – DEC 2026</span></div>
+        <div class="tl-card">
+          <h3>Interactive 3D Web Developer</h3>
+          <div class="org">Novi vrtovi · Novogradnje Maribor (pitch)</div>
+          <div class="where">Freelance · Remote</div>
+          <p>Designed and built a camera-matched, photo-to-3D apartment configurator covering 86 real units. The developer approved it as a portfolio piece, and it is live on GitHub Pages.</p>
+        </div>
+      </div>
+      <div class="tl-row  reveal" id="j-nov">
+        <div class="tl-date"><span>NOV 2026 – NOW</span></div>
+        <div class="tl-card">
+          <h3>CTO &amp; Founder</h3>
+          <div class="org">Nortpeak Technologies</div>
+          <div class="where">Co-founder · Slovenia</div>
+          <p>Co-founded the studio and lead its technical side. Built the studio website and designed the wordmark and the animated email signatures.</p>
+        </div>
+      </div>
+      <div class="tl-row  reveal" id="j-nov2">
+        <div class="tl-date"><span>NOV 2026</span></div>
+        <div class="tl-card">
+          <h3>Video Producer &amp; Editor</h3>
+          <div class="org">List for Videm Municipality</div>
+          <div class="where">Freelance · On location</div>
+          <p>Shot and edited 8 vertical Q&amp;A videos for the local elections, with animated captions, branded lower thirds and a consistent grade.</p>
+        </div>
+      </div>
+      <div class="tl-row  reveal" id="j-nov3">
+        <div class="tl-date"><span>NOV 2026</span></div>
+        <div class="tl-card">
+          <h3>3D Previs Artist</h3>
+          <div class="org">OŠ Videm · Vrtec &amp; Telovadnica</div>
+          <div class="where">Freelance · Blender + drone</div>
+          <p>Placed the planned kindergarten and school gym into real 4K drone orbits of the site, with Python-scripted Blender blockouts and camera tracking.</p>
+        </div>
+      </div>
+      <div class="tl-row  reveal" id="j-oct">
+        <div class="tl-date"><span>OCT 2026</span></div>
+        <div class="tl-card">
+          <h3>Drone Pilot &amp; AI Visualisation</h3>
+          <div class="org">Private clients · road survey</div>
+          <div class="where">Freelance · On-site</div>
+          <p>Property, school and insurance-office shoots, a 5-location road survey, a self-hosted live drone stream and an AI before/after for a newly built house.</p>
+        </div>
+      </div>
+      <div class="tl-row  reveal" id="j-sep">
+        <div class="tl-date"><span>SEP 2026</span></div>
+        <div class="tl-card">
+          <h3>Full-Stack Developer</h3>
+          <div class="org">Wood Usage Calculator · CNC laser workshop</div>
+          <div class="where">Freelance · Remote</div>
+          <p>Built a DXF-based wood and profit calculator with auto-nesting, a public order page, an order inbox and charts. It runs on Firebase and installs as a PWA.</p>
+        </div>
+      </div>
+      <div class="tl-row  reveal" id="j-aug">
+        <div class="tl-date"><span>AUG 2026</span></div>
+        <div class="tl-card">
+          <h3>AI Video R&amp;D</h3>
+          <div class="org">Higgsfield · Seedance 2.0 · WaveSpeed</div>
+          <div class="where">Self-directed</div>
+          <p>Built prompt workflows for character-consistent, photoreal AI video. They became the base for the AI passes I now deliver to clients.</p>
+        </div>
+      </div>
+      <div class="tl-row  reveal" id="j-apr">
+        <div class="tl-date"><span>APR – MAY 2026</span></div>
+        <div class="tl-card">
+          <h3>AI Image Generation</h3>
+          <div class="org">Higgsfield · Nano Banana</div>
+          <div class="where">Self-directed</div>
+          <p>My first serious work with generative images: photoreal stills, reference sheets and prompt systems I later reused in architectural and product work.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="stack" id="stack">
+  <div class="wrap">
+    <div class="stack-panel reveal">
+      <div>
+        <span class="eyebrow">Stack Map</span>
+        <h2 class="section-title">Creative Constellation</h2>
+        <p class="lead">The tools I combine to take a project from a drone flight to a finished, interactive result.</p>
+        <div class="core">
+          <div class="core-head">Core Stack <small>CAPTURE TO CODE</small></div>
+          <div class="core-chips">
+            <span class="c1">Three.js</span><span class="c1">TypeScript</span><span class="c1">GSAP</span><span class="c1">Vite</span>
+            <span class="c2">Blender</span><span class="c2">Python</span><span class="c2">Premiere Pro</span><span class="c2">DJI</span>
+            <span class="c3">Firebase</span><span class="c3">Higgsfield</span><span class="c3">Seedance</span><span class="c3">Nano Banana</span><span class="c3">GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+      <div class="skills">
+        <div class="skill s1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></span><h4>3D Web</h4><p>Three.js scenes, camera-matched photo→3D, configurators.</p></div>
+        <div class="skill s2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><h4>Motion &amp; Edit</h4><p>Short-form, campaign video, captions, colour, Premiere.</p></div>
+        <div class="skill s3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10V6M10 12H6M14 12h4M12 14v4"/><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/></svg></span><h4>Aerial</h4><p>Drone cinematography, surveys, live streaming.</p></div>
+        <div class="skill s4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></svg></span><h4>AI Visuals</h4><p>Photoreal image &amp; video generation, clean plates, swaps.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="wrap">
+    <h2 class="section-title reveal">How I Work</h2>
+    <div class="uline reveal"></div>
+    <div class="phases">
+      <div class="phase reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+        <small>PHASE I</small>
+        <h3>Capture</h3>
+        <p>Start from reality: drone footage, site photos, real floor plans and reference renders. Everything that follows is checked against them.</p>
+        <span class="end">REAL REFERENCE</span>
+      </div>
+      <div class="phase reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+        <small>PHASE II</small>
+        <h3>Build</h3>
+        <p>Script it where possible: Python for Blender and data, TypeScript for the web, AI for the passes that would otherwise take days.</p>
+        <span class="end">PIPELINE, NOT GUESSWORK</span>
+      </div>
+      <div class="phase reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span>
+        <small>PHASE III</small>
+        <h3>Deliver</h3>
+        <p>Ship something people can use: a live link, a finished edit or a file that opens offline in a meeting. Then polish it on real phones.</p>
+        <span class="end">READY FOR THE CLIENT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div style="position:relative;z-index:1">
+        <h2>Ready to build something real?</h2>
+        <p class="lead">An interactive 3D site, previs on drone footage or a video series: tell me what you need and I'll turn it into a finished result.</p>
+        <div class="cinfo">
+          <a href="mailto:selnejc07@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>EMAIL</small><strong>selnejc07@gmail.com</strong></span></a>
+          <a href="https://nortpeak.com" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><span><small>STUDIO</small><strong>nortpeak.com</strong></span></a>
+          <a href="https://www.linkedin.com/in/nejc-sel-766972422/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><span><small>LINKEDIN</small><strong>Nejc Šel</strong></span></a>
+          <a href="https://www.instagram.com/nejcsel1/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span><span><small>INSTAGRAM</small><strong>@nejcsel1</strong></span></a>
+        </div>
+      </div>
+      <form class="cform" id="cform">
+        <div class="field"><label for="f-name">NAME</label><input id="f-name" name="name" placeholder="Jane Doe" autocomplete="name" required></div>
+        <div class="field"><label for="f-subj">SUBJECT</label><input id="f-subj" name="subject" placeholder="New Project"></div>
+        <div class="field full"><label for="f-mail">EMAIL</label><input id="f-mail" name="email" type="email" placeholder="jane@company.com" autocomplete="email" required></div>
+        <div class="field full"><label for="f-msg">MESSAGE</label><textarea id="f-msg" name="message" placeholder="Tell me about your project..." required></textarea></div>
+        <button class="send" type="submit">Send Message <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+        <p class="form-note" id="formNote">Opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>Nejc Šel. Built from the ground up.</footer>
+
+<script src="intro.js?v=34"></script>
+<script src="app.js?v=37"></script>
+<script src="about.js?v=6"></script>
+<script src="work.js?v=8"></script>
+<script src="hero.js?v=32"></script>
+<script src="warp.js?v=13"></script>
+</body>
+</html>
