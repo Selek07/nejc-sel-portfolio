@@ -1,7 +1,8 @@
 // About scroll scene.
 // 1) Background: assets/about-sky.webp. Inside the card: assets/about-beam.webp with floating dust on top.
 // 2) While the section is pinned, scroll drives: "ABOUT ME" splits apart -> the card grows to full screen
-//    -> the light-beam room is revealed -> the About text fades in.
+
+import { reduce } from '../utils/motion.js'; // shared "less motion" check//    -> the light-beam room is revealed -> the About text fades in.
 (() => {
   const sec = document.getElementById('about');
   if (!sec || !sec.classList.contains('ax')) return;
@@ -15,7 +16,6 @@
   const title = document.getElementById('axTitle');
   const tA = title.querySelector('.ax-a'), tM = title.querySelector('.ax-m');
   const cardShade = card.querySelector('.ax-cardshade');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- dust floating in the light beam ---------- */
   let motes = [], dW = 0, dH = 0;

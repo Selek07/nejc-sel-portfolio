@@ -1,9 +1,9 @@
 // Hero: a calm particle backdrop, the "I build …" word rotator,
 // and a lanyard ID badge that only moves when you touch it.
+import { reduce } from '../utils/motion.js'; // shared "less motion" check
 (() => {
   const hero = document.getElementById('hero');
   if (!hero) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let heroVisible = true;
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) { wake(); startParticles(); } }, { threshold: 0 }).observe(hero);
 

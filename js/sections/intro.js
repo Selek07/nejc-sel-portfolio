@@ -1,5 +1,6 @@
 // Welcome section: letter-by-letter reveal, then a soft wave. It is a normal part of the page:
 // scroll down into the hero, scroll back up any time. Enter / the hint smoothly scroll to the hero.
+import { reduce } from '../utils/motion.js'; // shared "less motion" check
 (() => {
   const intro = document.getElementById('intro');
   if (!intro) return;
@@ -23,7 +24,8 @@
     const target = document.querySelector(a.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth'
+ }); // jump at once, or scroll smoothly  // 
   });
 
   let li = 0;
@@ -43,7 +45,6 @@
      the top of the hero glides back. Below the hero, scrolling is normal. */
   const root = document.documentElement;
   const heroTop = () => hero.getBoundingClientRect().top + scrollY;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let animating = false, lastWheel = 0;
   const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const glideTo = (target) => {
