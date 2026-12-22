@@ -62,7 +62,7 @@
     };
     requestAnimationFrame(step);
   };
-  window.__glideTo = glideTo;
+  
   // which way a gesture should lock to, or null when we are past the hero and scrolling freely
   const lockTarget = (dir) => {
     const top = heroTop(), y = scrollY;
