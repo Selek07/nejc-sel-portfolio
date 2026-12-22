@@ -1,7 +1,6 @@
 // Nejc Šel — portfolio interactions
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
  
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver((es) => es.forEach(e => {
