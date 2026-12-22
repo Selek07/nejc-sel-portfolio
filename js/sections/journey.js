@@ -1,63 +1,6 @@
-// Nejc Šel — portfolio interactions
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reduce } from '../utils/motion.js'; // ../ means "one folder up", from sections/ to js/
 
- 
-  /* ---------- reveal on scroll ---------- */
-  const io = new IntersectionObserver((es) => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    el.style.transitionDelay = (el.closest('.phases,.tl') ? (i % 3) * 90 : 0) + 'ms';
-    io.observe(el);
-  });
-
-  /* ---------- nav ---------- */
-  const nav = document.getElementById('nav');
-  const menuBtn = document.getElementById('menuBtn');
-  const introEl = document.getElementById('intro');
-  const links = [...document.querySelectorAll('.nav-links a')];
-  // sections in page order, each mapped to the nav link it belongs to (the project carousel counts as About)
-  const spyMap = [['about', 'about'], ['about-more', 'about'], ['featured', 'about'], ['orbit', 'about'], ['work', 'work'], ['journey', 'journey'], ['stack', 'stack'], ['process', 'process']]
-    .map(([id, link]) => ({ el: document.getElementById(id), link: '#' + link })).filter(s => s.el);
-  const onScroll = () => {
-    nav.classList.toggle('scrolled', scrollY > 20);
-    // no bar on the welcome screen; it slides in once you scroll down
-    if (introEl && !nav.classList.contains('open')) {
-      nav.classList.toggle('tucked', introEl.getBoundingClientRect().bottom > innerHeight * .35);
-    }
-    // underline the link of the section you are in
-    const line = innerHeight * .4;
-    let current = null;
-    for (const s of spyMap) if (s.el.getBoundingClientRect().top <= line) current = s;
-    if (current && current.el.getBoundingClientRect().bottom < line * .5) current = null;
-    // at the very bottom, keep the last section that is still on screen underlined
-    if (!current && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
-      for (const s of spyMap) if (s.el.getBoundingClientRect().bottom > 0) current = s;
-    }
-    links.forEach(l => l.classList.toggle('active', !!current && l.getAttribute('href') === current.link));
-  };
-  let navTick = 0;
-  const queueNav = () => { if (!navTick) navTick = requestAnimationFrame(() => { navTick = 0; onScroll(); }); };
-  addEventListener('scroll', queueNav, { passive: true });
-  addEventListener('resize', queueNav); onScroll();
-  menuBtn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open);
-  });
-  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
-  }));
-
-  /* ---------- before / after slider ---------- */
-  document.querySelectorAll('.ba').forEach((ba) => {
-    const range = ba.querySelector('input');
-    const set = (v) => ba.style.setProperty('--pos', v + '%');
-    range.addEventListener('input', () => set(range.value));
-    set(range.value);
-  });
-
-  /* ---------- journey: on phones each entry is a compact pill that opens for the details ---------- */
+/* ---------- journey: on phones each entry is a compact pill that opens for the details ---------- */
   const phone = matchMedia('(max-width: 700px)');
   document.querySelectorAll('.tl-row').forEach((row, i) => {
     const card = row.querySelector('.tl-card'), date = row.querySelector('.tl-date span');
@@ -116,14 +59,3 @@
     el && el.openPill && el.openPill();
     el && el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   }));
-
-  /* ---------- contact form → mailto ---------- */
-  document.getElementById('cform').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const subject = f.get('subject') || 'New project';
-    const body = `${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
-    location.href = `mailto:selnejc07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    document.getElementById('formNote').textContent = 'Your email app should open now. Thanks!';
-  });
-})();
