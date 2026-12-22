@@ -1,13 +1,13 @@
 /* Nejc Šel — portfolio · black / purple / silver */
 
-@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/sg-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/sg-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/sg-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/sg-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(fonts/sg-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(fonts/sg-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Space Grotesk";font-weight:700 900;font-display:swap;src:url(fonts/sg-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Space Grotesk";font-weight:700 900;font-display:swap;src:url(fonts/sg-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(../fonts/sg-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(../fonts/sg-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(../fonts/sg-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(../fonts/sg-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(../fonts/sg-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(../fonts/sg-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-weight:700 900;font-display:swap;src:url(../fonts/sg-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:700 900;font-display:swap;src:url(../fonts/sg-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
   --bg:#0a0a0b;
@@ -219,34 +219,7 @@ section{position:relative}
 .featured{padding:50px 0 30px;overflow:hidden}
 .featured-head{text-align:center;margin-bottom:10px}
 .featured-head .eyebrow{justify-content:center;margin-bottom:12px}
-.deck{position:relative;height:610px;perspective:1600px;outline:none}
-.pcard{position:absolute;left:50%;top:0;width:420px;height:520px;margin-left:-210px;border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;
-  background:linear-gradient(165deg,#171719,#0d0d0f);box-shadow:inset 0 0 0 1px var(--line),0 30px 70px rgba(0,0,0,.55);
-  transition:transform .9s var(--ease),opacity .9s var(--ease),filter .9s var(--ease);will-change:transform}
-.deck:not(.ready) .pcard{transition:none}
-.pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.04) 40%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.18));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.pcard.is-active::before{opacity:1}
-.pcard.is-active{box-shadow:inset 0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.6),0 0 80px rgba(255,255,255,0.075)}
-.pcard .media{height:215px;border-radius:18px;overflow:hidden;background:#111;box-shadow:inset 0 0 0 1px var(--line)}
-.pcard .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.pcard:hover .media img{transform:scale(1.05)}
-.pcard h3{font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:22px 0 10px;color:#fff}
-.pcard p{font-size:14px;line-height:1.7;color:var(--muted);flex:1}
-.pcard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
-.pcard .tag{font-size:9.5px;font-weight:800;letter-spacing:1.2px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,0.036);color:var(--pink);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.09)}
-.pcard .gh{display:inline-flex;align-items:center;gap:7px;font-size:9.5px;font-weight:800;letter-spacing:1.2px;padding:9px 14px;border-radius:999px;background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--line-2);text-transform:uppercase;transition:background .25s}
-.pcard .gh:hover{background:rgba(255,255,255,0.075)}
-.pcard .gh svg{width:13px;height:13px}
-.pcard .pin{display:none}
-.deck-ctrl{position:absolute;z-index:30;left:50%;top:548px;width:420px;margin-left:-210px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.deck-arrow{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);color:#fff;box-shadow:inset 0 0 0 1px var(--line-2);transition:transform .3s var(--ease),box-shadow .3s,background .3s}
-.deck-arrow.primary{background:var(--accent);box-shadow:0 12px 34px rgba(255,255,255,0.12)}
-.deck-arrow:hover{transform:scale(1.08)}
-.deck-arrow:active{transform:scale(.95)}
-.deck-arrow svg{width:20px;height:20px}
-.deck-dots{display:flex;gap:8px}
-.deck-dots button{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.18);transition:width .4s var(--ease),background .4s}
-.deck-dots button.on{width:28px;background:var(--accent-hi)}
+
 
 /* ================= WARP GALLERY (drag sideways; cards curl on the left) ================= */
 .warp{position:relative;outline:none;user-select:none;-webkit-user-select:none}
@@ -290,17 +263,6 @@ section{position:relative}
   .wp-hint{display:none}
 }
 
-/* ---------- orbit strip ---------- */
-.orbit{padding:40px 0 100px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.orbit-track{display:flex;gap:20px;width:max-content;animation:marquee 60s linear infinite}
-.orbit:hover .orbit-track{animation-play-state:paused}
-@keyframes marquee{to{transform:translateX(-50%)}}
-.ocard{position:relative;width:320px;height:220px;border-radius:22px;overflow:hidden;flex:none;box-shadow:inset 0 0 0 1px var(--line);filter:grayscale(.55) brightness(.8);transition:filter .5s}
-.ocard:hover{filter:none}
-.ocard img{width:100%;height:100%;object-fit:cover}
-.ocard figcaption{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(10,10,11,.92));color:#fff}
-.ocard small{display:block;font-size:9px;font-weight:800;letter-spacing:1.6px;color:var(--pink)}
-.ocard strong{font-size:16px;font-weight:700}
 
 /* ---------- work ---------- */
 .work{padding:40px 0 110px}
