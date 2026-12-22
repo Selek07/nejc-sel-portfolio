@@ -2,12 +2,12 @@
 // The project cards sit on a vertical, slightly tilted wheel; scrolling rolls the next one to the front.
 // The front project is in focus on the right and fully described on the left. No loop: scroll through all of them.
 // Content is read from the existing .wcard articles, so the project text lives in one place (index.html).
+import { reduce } from '../utils/motion.js'; // shared "less motion" check
 (() => {
   const sec = document.getElementById('work');
   if (!sec) return;
   const articles = [...sec.querySelectorAll('.wcard')];
   if (!articles.length) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const items = articles.map((a) => {
     const media = a.querySelector('.wmedia');

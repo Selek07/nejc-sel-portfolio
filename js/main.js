@@ -5,7 +5,7 @@ import './ui/reveal.js';
 import './ui/nav.js';
 import './ui/compare.js';
 import './sections/journey.js';
-import './sections/contact.js';              // nav, journey, form: we split this one next
+import './sections/contact.js';
 import './sections/about.js';
 import './sections/work.js';
 import './sections/hero.js';

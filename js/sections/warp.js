@@ -2,6 +2,7 @@
 // Front card flat; left cards curl toward you and fall, right cards sweep up.
 // Extras: liquid ripple with drag speed, floor reflections, light film grain,
 // and a large, fixed "SELEK" behind the strip.
+import { reduce } from '../utils/motion.js'; // shared "less motion" check
 (() => {
   const root = document.getElementById('warp');
   if (!root) return;
@@ -11,7 +12,6 @@
     count: root.querySelector('.wp-count'), link: root.querySelector('.wp-link'), box: root.querySelector('.wp-caption'),
   };
   const bgTitle = root.querySelector('.wp-bgtitle');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(pointer: fine)').matches;
 
   const items = [
