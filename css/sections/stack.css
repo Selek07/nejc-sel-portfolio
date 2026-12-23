@@ -1,0 +1,50 @@
+/* ---------- stack ---------- */
+.stack{padding:0 0 110px}
+.stack-panel{border-radius:40px;padding:60px 56px;display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center;
+  background:radial-gradient(60% 80% at 100% 0%,rgba(255,255,255,0.036),transparent 60%),linear-gradient(165deg,#131315,#0b0b0c);box-shadow:inset 0 0 0 1px var(--line)}
+.stack-panel .eyebrow{margin-bottom:14px}
+.stack-panel .lead{color:var(--muted);font-size:15px;max-width:420px;margin:16px 0 30px}
+.core{border-radius:24px;padding:24px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.core-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:18px}
+.core-head small{font-size:9px;letter-spacing:1.4px;color:var(--dim);font-weight:800}
+.core-chips{display:flex;flex-wrap:wrap;gap:10px}
+.core-chips span{font-size:12px;font-weight:600;padding:10px 16px;border-radius:999px;transition:transform .25s var(--ease),box-shadow .25s}
+.core-chips span:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(255,255,255,0.105)}
+.core-chips .c1{background:var(--accent);color:#fff}
+.core-chips .c2{background:rgba(255,255,255,0.03);color:var(--pink);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.105)}
+.core-chips .c3{background:var(--panel-2);color:var(--silver);box-shadow:inset 0 0 0 1px var(--line-2)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.skill{border-radius:24px;padding:24px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .5s var(--ease),box-shadow .5s}
+.skill .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:auto;background:rgba(255,255,255,.12)}
+.skill .ic svg{width:19px;height:19px}
+.skill h4{font-family:var(--display);font-size:17px;font-weight:700;margin:26px 0 6px;letter-spacing:-.3px}
+.skill p{font-size:11.5px;line-height:1.55;opacity:.8}
+.skill.s1{background:#f2f2f3;color:#0a0a0b;transform:rotate(-3deg)}
+.skill.s1 .ic{background:rgba(0,0,0,.07)}
+.skill.s2{background:linear-gradient(145deg,#24222e,#0d0c12);color:#fff;transform:rotate(3deg) translateY(10px);box-shadow:inset 0 0 0 1px var(--line-2)}
+.skill.s3{background:linear-gradient(150deg,#2b2b30,#18181b);color:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}
+
+.skill.s4{background:linear-gradient(145deg,#161618,#0d0d0f);color:#fff;transform:rotate(3deg) translateY(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12)}
+.skill.s4 .ic{background:var(--accent);color:#fff}
+.skill:hover{transform:rotate(0) translateY(-6px)}
+@media (max-width:960px){
+  .work-intro,.wcard,.wcard:nth-child(even),.stack-panel,.contact-panel,.about-grid{grid-template-columns:1fr}
+  .stack-panel,.contact-panel{padding:40px 26px;border-radius:30px}
+}
+@media (max-width:560px){
+  .skills{grid-template-columns:1fr}
+  .skill{transform:none!important;min-height:150px}
+}
+.core-chips .c1{background:#f2f2f3;color:#0a0a0b}
+.skill.s4 .ic{background:var(--panel-2);color:#fff}
+.skill.s4{box-shadow:inset 0 0 0 1px var(--line-2)}
+/* phones: Stack skills as compact pills (icon left, title + one line right) instead of tall cards */
+@media (max-width:700px){
+  .skills{grid-template-columns:1fr;gap:10px}
+  .skill{min-height:0;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:14px;row-gap:0;padding:12px 20px 12px 12px;border-radius:30px}
+  .skill .ic{grid-row:1/3;width:40px;height:40px;border-radius:50%;margin:0}
+  .skill h4{align-self:end}.skill p{align-self:start}
+  .skill .ic svg{width:18px;height:18px}
+  .skill h4{font-size:15px;margin:0 0 2px;line-height:1.2}
+  .skill p{font-size:11.5px;line-height:1.4}
+}

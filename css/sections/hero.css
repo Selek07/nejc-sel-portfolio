@@ -1,0 +1,159 @@
+/* ================= HERO ================= */
+.hero{min-height:100vh;min-height:100svh;padding:120px 0 70px;display:flex;align-items:center;overflow:visible;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero-grid{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 75% 70% at 50% 40%,#000 25%,transparent 80%);
+  }
+@keyframes gridDrift{to{background-position:64px 64px,64px 64px}}
+.hero-orbs{position:absolute;inset:0;z-index:0;pointer-events:none;filter:blur(70px)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
+.hero-orbs i{position:absolute;border-radius:50%;opacity:.55}
+.hero-orbs i:nth-child(1){width:44vw;height:44vw;left:-12vw;top:-14vw;background:radial-gradient(circle,#2a2a2f,transparent 65%)}
+.hero-orbs i:nth-child(2){width:38vw;height:38vw;right:-10vw;top:10vh;background:radial-gradient(circle,#1f1f23,transparent 65%);opacity:.6}
+.hero-orbs i:nth-child(3){display:none}
+@keyframes orb1{50%{transform:translate(8vw,6vh) scale(1.12)}}
+@keyframes orb2{50%{transform:translate(-6vw,8vh) scale(.9)}}
+.hero-spot{display:none}
+
+.hero-inner{width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;align-items:center;position:relative}
+.hero-copy{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--silver);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;min-height:34px}
+.badge>i{width:8px;height:8px;border-radius:50%;background:var(--accent-hi);box-shadow:0 0 0 3px rgba(139,63,217,.25)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,212,122,.5)}70%{box-shadow:0 0 0 9px rgba(47,212,122,0)}100%{box-shadow:0 0 0 0 rgba(47,212,122,0)}}
+@keyframes blink{50%{opacity:0}}
+
+.hero-title{font-family:var(--display);font-weight:800;font-size:clamp(48px,8vw,118px);line-height:.98;letter-spacing:-.05em;margin:26px 0 22px;color:#fff}
+.hero-title .ln{display:block;white-space:nowrap}
+.hero-title .dot{color:var(--accent-hi)}
+
+.hero-sub{font-size:clamp(19px,2vw,26px);font-weight:600;color:var(--muted);display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.hero-sub .name{color:#fff;font-weight:700}
+.hero-sub .sep{color:var(--purple)}
+.rotator{position:relative;display:inline-grid;color:#fff;min-width:9ch}
+.rotator .rw{grid-area:1/1;white-space:nowrap;color:var(--accent-hi);transition:opacity .45s ease,transform .6s var(--ease),filter .45s ease}
+.rotator .rw.out{opacity:0;transform:translateY(-60%);filter:blur(8px)}
+.rotator .rw.pre{opacity:0;transform:translateY(60%);filter:blur(8px)}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--accent-hi);margin-left:-6px;transform:translateY(3px);animation:blink 1s steps(1) infinite;box-shadow:0 0 10px var(--purple)}
+.hero .bio{margin:20px 0 24px;font-size:15.5px;line-height:1.75;color:var(--muted);max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.cta-row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-stats{list-style:none;display:flex;gap:34px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);max-width:520px}
+.hero-stats b{display:block;font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-1px;color:#fff}
+.hero-stats small{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+
+  
+.ring-shadow{fill:none;stroke:rgba(0,0,0,.6);stroke-width:4}
+.ring-clamp{fill:#2a2a2e;stroke:rgba(255,255,255,.25);stroke-width:1;transform:translateY(-1px)}
+
+/* lanyard badge */
+.badge-stage{position:relative;height:100%;min-height:560px;align-self:stretch;margin-top:-120px}
+.lanyard{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.strap{fill:none;stroke:#2a2a2e;stroke-width:18;stroke-linecap:round}
+.strap-edge{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1;stroke-dasharray:3 5}
+.strap-text{font:800 7.5px "Space Grotesk",sans-serif;letter-spacing:2.6px;fill:rgba(255,255,255,.55);dominant-baseline:middle}
+.idcard{position:absolute;left:0;top:0;width:250px;height:370px;transform-origin:50% 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2;contain:layout paint}
+.idcard:active{cursor:grabbing}
+.hero.dragging,.hero.dragging *{user-select:none;-webkit-user-select:none;cursor:grabbing}
+.id-clip{position:absolute;left:50%;top:-16px;width:46px;height:30px;margin-left:-23px;border-radius:8px 8px 12px 12px;
+  background:linear-gradient(180deg,#f2f2f8,#9c9bab 45%,#5d5c6b);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.5);z-index:3}
+.id-clip::after{content:"";position:absolute;left:50%;top:9px;width:20px;height:6px;margin-left:-10px;border-radius:3px;background:#1d1c25;box-shadow:inset 0 1px 2px #000}
+.id-body{position:relative;width:100%;height:100%;border-radius:22px;padding:30px 22px 20px;overflow:hidden;color:#fff;background:linear-gradient(160deg,#222225 0%,#121214 60%,#18181b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.2),0 30px 60px rgba(0,0,0,.6)}
+.id-body::before{content:"";position:absolute;left:50%;top:12px;width:44px;height:7px;margin-left:-22px;border-radius:6px;background:#000;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.12)}
+.id-top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.id-logo{font-family:var(--display);font-weight:800;font-size:14px}
+.id-logo b{color:var(--accent-hi)}
+.id-chip{width:34px;height:26px;border-radius:6px;background:linear-gradient(135deg,#e4e4e7,#8f8f96 50%,#cfcfd4);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.id-mono{position:relative;font-family:var(--display);font-weight:800;font-size:92px;line-height:1;letter-spacing:-.06em;margin:26px 0 18px;
+  color:#fff}
+.id-name{position:relative;font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.5px}
+.id-role{position:relative;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent-hi);margin-top:4px}
+.id-rows{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.15)}
+.id-rows small{display:block;font-size:8.5px;font-weight:800;letter-spacing:1.6px;color:var(--dim)}
+.id-rows b{font-size:13px;font-weight:700}
+.id-foot{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}
+.barcode{display:flex;align-items:stretch;gap:2px;height:26px}
+.barcode i{width:var(--w);background:rgba(255,255,255,.75)}
+.id-no{font-size:9px;font-weight:800;letter-spacing:1.4px;color:var(--dim)}
+.drag-hint{position:absolute;left:0;top:0;font-size:10px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.28);pointer-events:none;opacity:0;transition:opacity .5s ease;white-space:nowrap}
+.drag-hint.show{opacity:1}
+.scroll-cue{position:fixed;z-index:45;left:50%;bottom:22px;transform:translateX(-50%);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),color .3s;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:9.5px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;color:var(--dim);transition:color .3s}
+.scroll-cue:hover{color:#fff}
+.scroll-cue .mouse{width:20px;height:32px;border-radius:12px;border:1.5px solid currentColor;position:relative}
+.scroll-cue .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:0}100%{opacity:0}}
+@media (max-width:1100px){
+  .hero-inner{grid-template-columns:1fr 300px}
+  .idcard{width:220px;height:330px}
+}
+@media (max-width:960px){
+  .hero{padding-top:110px;padding-bottom:110px}
+  .hero-inner{grid-template-columns:1fr}
+  .badge-stage{order:-1;min-height:460px;height:460px;margin:-20px 0 -10px}
+  .idcard{width:200px;height:300px}
+  .id-body{padding:26px 18px 16px}
+  .id-name{font-size:18px}
+  .id-rows{margin-top:12px}
+  .id-no{display:none}
+  .scroll-cue{left:22px;transform:none;flex-direction:row}
+  .scroll-cue.off{transform:translateY(16px)}
+}
+@media (max-width:560px){
+  .hero-title{font-size:clamp(34px,10.5vw,52px)}
+  .hero-stats{gap:22px}
+  .hero-stats b{font-size:24px}
+}
+.brand b,.id-logo b,.hero-title .dot{color:#7c7c84}
+.badge>i,.about-facts .live{background:#e4e4e7;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.rotator .rw{color:#fff}
+.caret{background:#fff;box-shadow:none}
+/* fixed scroll cue: shakes on the welcome hero, calm on the name screen, hidden further down */
+.scroll-cue.off{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+.scroll-cue.shake .mouse,.scroll-cue.shake span:last-child{animation:cueShake 3.2s ease-in-out infinite}
+.scroll-cue.shake{color:rgba(255,255,255,.65)}
+@keyframes cueShake{
+  0%,72%,100%{transform:none}
+  76%{transform:translateY(-4px) rotate(-6deg)}
+  80%{transform:translateY(0) rotate(6deg)}
+  84%{transform:translateY(-3px) rotate(-4deg)}
+  88%{transform:translateY(0) rotate(3deg)}
+  92%{transform:none}
+}
+.intro .intro-hint{display:none!important}
+@media (prefers-reduced-motion:reduce){.scroll-cue.shake .mouse,.scroll-cue.shake span:last-child{animation:none}}
+/* access pass on the lanyard: no repeated name, just role + studio mark */
+.id-label{font-size:9px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted)}
+.id-mark{position:relative;display:grid;place-items:center;height:118px;margin:22px 0 18px;border-radius:14px;color:#e4e4e7;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 6px,transparent 6px 12px),#141416;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.id-mark svg{width:58%;height:auto}
+.id-name{line-height:1.12}
+@media (max-width:960px){.id-mark{height:84px;margin:14px 0 12px}.id-foot{display:none}}
+.hero-orbs{filter:none}                                   /* the gradients are already soft; no full-screen blur layer */
+.ax-dust,#heroCanvas,#warp{contain:layout paint}
+/* phones: the welcome -> hero step uses native snapping, so it never fights finger momentum */
+html.snap-intro{scroll-snap-type:y proximity}
+html.snap-intro #intro,html.snap-intro #hero{scroll-snap-align:start}
+html.gliding{scroll-snap-type:none}
+/* phones: the Scroll cue only shows on the welcome screen (on the hero it covered the intro text) */
+@media (max-width:700px){
+  .scroll-cue.past-welcome{opacity:0;pointer-events:none;transform:translateY(16px)}
+}
+/* phones: shorter lanyard + smaller access pass, so the name and intro sit higher on the screen */
+@media (max-width:700px){
+  .badge-stage{min-height:330px;height:330px;margin:-24px 0 -6px}
+  .idcard{width:168px;height:248px}
+  .id-body{padding:24px 15px 14px;border-radius:18px}
+  .id-clip{top:-13px;width:38px;height:25px;margin-left:-19px}
+  .id-chip{width:28px;height:21px}
+  .id-label{font-size:8px;letter-spacing:1.8px}
+  .id-mark{height:66px;margin:11px 0 10px;border-radius:11px}
+  .id-name{font-size:15.5px}
+  .id-rows{margin-top:10px;padding-top:10px;gap:8px}
+  .id-rows small{font-size:7.5px;letter-spacing:1.3px}
+  .id-rows b{font-size:11.5px}
+  .hero{padding-top:96px}
+}
+@media (max-width:700px) and (max-height:700px){
+  .badge-stage{min-height:290px;height:290px}
+}

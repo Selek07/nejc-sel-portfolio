@@ -15,12 +15,12 @@ import { reduce } from '../utils/motion.js'; // shared "less motion" check
   const finePointer = matchMedia('(pointer: fine)').matches;
 
   const items = [
-    { img: 'assets/nv-hero.jpg', title: 'Novi vrtovi · Blok B', short: 'NOVI VRTOVI', sub: 'Interactive 3D apartment configurator', href: 'https://selek07.github.io/novi-vrtovi-blok-b/', label: 'Live demo' },
-    { img: 'assets/kalkulator-full.jpg', title: 'Wood Usage Calculator', short: 'CALCULATOR', sub: 'Wood & profit calculator for a CNC laser shop', href: 'https://github.com/Selek07/Selek07-Ligis-profit-kalkulator-', label: 'GitHub' },
-    { img: 'assets/nortpeak-site.jpg', title: 'Nortpeak Technologies', short: 'NORTPEAK', sub: 'Studio website & brand', href: 'https://selek07.github.io/norpeak-website/', label: 'Live site' },
-    { img: 'assets/house-summer.jpg', title: 'New Build → Finished Home', short: 'NEW BUILD', sub: 'Raw drone shot → AI summer & winter', href: '#work', label: 'Case' },
-    { img: 'assets/vrtec.jpg', title: 'Vrtec Videm', short: 'VRTEC', sub: 'Blender previs on real drone footage', href: '#work', label: 'Case' },
-    { img: 'assets/lista-logo.jpg', title: 'List for Videm Municipality', short: 'VIDEM LIST', sub: 'Local election Q&A video series', href: '#work', label: 'Case', contain: true, bg: [1, 1, 1] },
+    { img: '/assets/nv-hero.jpg', title: 'Novi vrtovi · Blok B', short: 'NOVI VRTOVI', sub: 'Interactive 3D apartment configurator', href: 'https://selek07.github.io/novi-vrtovi-blok-b/', label: 'Live demo' },
+    { img: '/assets/kalkulator-full.jpg', title: 'Wood Usage Calculator', short: 'CALCULATOR', sub: 'Wood & profit calculator for a CNC laser shop', href: 'https://github.com/Selek07/Selek07-Ligis-profit-kalkulator-', label: 'GitHub' },
+    { img: '/assets/nortpeak-site.jpg', title: 'Nortpeak Technologies', short: 'NORTPEAK', sub: 'Studio website & brand', href: 'https://selek07.github.io/norpeak-website/', label: 'Live site' },
+    { img: '/assets/house-summer.jpg', title: 'New Build → Finished Home', short: 'NEW BUILD', sub: 'Raw drone shot → AI summer & winter', href: '#work', label: 'Case' },
+    { img: '/assets/vrtec.jpg', title: 'Vrtec Videm', short: 'VRTEC', sub: 'Blender previs on real drone footage', href: '#work', label: 'Case' },
+    { img: '/assets/lista-logo.jpg', title: 'List for Videm Municipality', short: 'VIDEM LIST', sub: 'Local election Q&A video series', href: '#work', label: 'Case', contain: true, bg: [1, 1, 1] },
   ];
   const N = items.length;
 

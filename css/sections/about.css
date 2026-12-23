@@ -1,0 +1,86 @@
+/* ================= ABOUT ================= */
+.about{padding:110px 0 70px;scroll-margin-top:20px}
+.about-title{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,48px);line-height:1.12;letter-spacing:-.035em;color:#fff;margin:16px 0 26px;max-width:16ch}
+.about-link{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;font-weight:700;color:#fff;padding-bottom:4px;border-bottom:1px solid var(--line-2);transition:border-color .3s,gap .3s}
+.about-link svg{width:15px;height:15px}
+.about-link:hover{border-color:var(--accent-hi);gap:14px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.pillar{padding:28px 26px;border-radius:var(--r-lg);background:linear-gradient(165deg,#141416,#0c0c0d);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;transition:box-shadow .4s,transform .4s var(--ease)}
+.pillar:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pillar .pi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--line-2);color:#fff}
+.pillar .pi svg{width:19px;height:19px}
+.pillar h3{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.4px;color:#fff;margin:22px 0 10px}
+.pillar p{font-size:14px;line-height:1.7;color:var(--muted);flex:1}
+.pillar small{margin-top:18px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+@media (max-width:960px){
+  .about{padding:80px 0 50px}
+  .pillars{grid-template-columns:1fr;margin-top:40px}
+}
+.about-link:hover{border-color:#fff}
+.about-title .violet-text{color:var(--accent-hi)}                 /* the one highlighted word in About stays purple */
+/* ================= ABOUT: pinned scroll scene =================
+   about.js sets --p (0 → 1) while the section is pinned and positions the card / title / content. */
+.ax{position:relative;height:440vh}
+.ax-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0a0b}
+.ax-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.ax-dim{position:absolute;inset:0;background:#050506;opacity:0;pointer-events:none}
+.ax-card{position:absolute;inset:0;clip-path:inset(30% 40% 30% 40% round 14px);will-change:clip-path;background:#000;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.ax-room{position:absolute;inset:0;opacity:0;background:#000}
+.ax-roomimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.ax-dust{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.ax-cardshade{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none}
+.ax-title{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none;
+  font-family:var(--display);font-weight:800;font-size:clamp(46px,8.6vw,138px);line-height:.95;letter-spacing:-.05em;color:#fff;
+  text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.ax-title span{display:block;will-change:transform}
+.ax-shade{position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.7) 38%,rgba(5,5,6,0) 70%),linear-gradient(0deg,rgba(5,5,6,.75),transparent 45%)}
+.ax-content{position:absolute;left:max(28px,calc((100vw - var(--max)) / 2 + 28px));bottom:9vh;width:min(600px,calc(100vw - 56px));
+  pointer-events:none;opacity:0}
+.ax-content.on{pointer-events:auto}
+.ax-content>*{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.ax-content.on>*{opacity:1;transform:none}
+.ax-content.on>*:nth-child(2){transition-delay:.06s}.ax-content.on>*:nth-child(3){transition-delay:.12s}
+.ax-content.on>*:nth-child(4){transition-delay:.18s}.ax-content.on>*:nth-child(5){transition-delay:.24s}.ax-content.on>*:nth-child(6){transition-delay:.3s}
+.ax-content .about-title{max-width:15ch;margin:14px 0 18px}
+.ax-content p{color:#c4c4ca;font-size:15px;line-height:1.75;margin-bottom:12px}
+.ax-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin:20px 0 22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.ax-facts dt{font-size:9.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--dim)}
+.ax-facts dd{font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px;margin-top:3px}
+.ax-facts .live{width:7px;height:7px;border-radius:50%;background:#e4e4e7;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.about-more{padding:90px 0 40px}
+.about-more .pillars{margin-top:0}
+@media (max-width:700px){
+  .ax{height:400vh}
+  .ax-p2,.ax-facts div:nth-child(n+3){display:none}
+  .ax-content{bottom:6vh}
+  .ax-content p{font-size:14px}
+  .ax-roomimg{object-position:52% 50%}
+  .ax-shade{background:linear-gradient(0deg,rgba(5,5,6,.95) 0%,rgba(5,5,6,.75) 50%,rgba(5,5,6,.1) 80%)}
+}
+/* soft fades where the About scene meets the page above and below (they scroll with the section edges) */
+.ax::before,.ax::after{content:"";position:absolute;left:0;right:0;z-index:3;height:32vh;pointer-events:none}
+.ax::before{top:0;background:linear-gradient(var(--bg) 0%,rgba(10,10,11,.85) 25%,rgba(10,10,11,0) 100%)}
+.ax::after{bottom:0;background:linear-gradient(rgba(10,10,11,0) 0%,rgba(10,10,11,.85) 70%,var(--bg) 100%)}
+.ax-room{background:var(--bg)}
+/* soft frosted-glass panel behind the About text, so it lifts off the light-beam image */
+.ax-content{width:min(660px,calc(100vw - 32px));padding:34px 36px 30px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  backdrop-filter:blur(16px) saturate(120%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.45)}
+.ax-content .about-title{margin-top:12px}
+@media (max-width:700px){.ax-content{left:16px;padding:22px 20px 18px;border-radius:20px}}
+
+/* About panel always fits inside the screen: centred in the space under the nav, type scales with window height */
+.ax-content{top:calc(50% + 38px);bottom:auto;translate:0 -50%;width:min(600px,calc(100vw - 32px));
+  max-height:calc(100vh - 110px);max-height:calc(100svh - 110px);padding:clamp(20px,3.4vh,32px) clamp(20px,2.6vw,34px)}
+.ax-content .about-title{font-size:clamp(24px,min(3.2vw,5vh),44px);margin:10px 0 14px}
+.ax-content p{font-size:clamp(13px,1.75vh,15px);line-height:1.65;margin-bottom:10px}
+.ax-facts{margin:14px 0 16px;padding-top:14px;gap:10px 24px}
+.ax-facts dd{font-size:clamp(12.5px,1.7vh,14px)}
+@media (max-height:860px){.ax-p2{display:none}}
+@media (max-height:700px){.ax-facts div:nth-child(n+3){display:none}}
+@media (max-width:700px){.ax-content{left:16px;translate:0 -50%;top:calc(50% + 34px)}}
+.ax-dust,#heroCanvas,#warp{contain:layout paint}
+.ax-sticky,.wk-sticky{contain:layout paint}

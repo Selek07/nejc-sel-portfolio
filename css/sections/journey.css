@@ -1,0 +1,96 @@
+/* ---------- journey ---------- */
+.journey{padding:30px 0 110px}
+.yearbar{margin:0 0 44px;padding:26px 28px;border-radius:var(--r-lg);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px var(--line)}
+.yr-track{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.yr-month{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0;border-radius:12px;font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--dim)}
+.yr-month i{display:block;width:100%;height:10px;border-radius:99px;background:rgba(255,255,255,.06)}
+.yr-month.on{color:#fff;cursor:pointer;transition:background .25s}
+.yr-month.on i{background:linear-gradient(90deg,var(--purple),#e6b3e0);opacity:calc(.5 + var(--n) * .13);box-shadow:0 0 14px rgba(255,255,255,0.135)}
+.yr-month.on:hover{background:rgba(255,255,255,0.03)}
+.yr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.yr-stats div{display:flex;align-items:baseline;gap:10px}
+.yr-stats b{font-family:var(--display);font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1;color:#fff}
+.yr-stats small{font-size:9.5px;font-weight:800;letter-spacing:1.3px;color:var(--muted)}
+.tl{position:relative;display:grid;gap:22px}
+.tl-row{display:grid;grid-template-columns:170px 1fr;gap:34px;position:relative}
+.tl-date{position:relative}
+.tl-date span{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:1px;padding:9px 14px;border-radius:999px;background:var(--panel);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.tl-row.now .tl-date span{background:rgba(139,63,217,.14);color:#d9c2f5;box-shadow:inset 0 0 0 1px rgba(139,63,217,.45)}
+.tl-date::before{content:"";position:absolute;left:20px;top:46px;bottom:-60px;width:1px;background:linear-gradient(var(--purple),rgba(255,255,255,.05))}
+.tl-row:last-child .tl-date::before{display:none}
+.tl-date::after{content:"";position:absolute;left:14px;top:62px;width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.2);background:var(--bg)}
+.tl-row.now .tl-date::after{border-color:var(--accent-hi);background:var(--accent-hi);box-shadow:0 0 0 4px rgba(139,63,217,.2)}
+.tl-card{padding:26px 30px;border-radius:var(--r-lg);background:linear-gradient(165deg,#141416,#0c0c0d);box-shadow:inset 0 0 0 1px var(--line);transition:transform .4s var(--ease),box-shadow .4s}
+.tl-card:hover{transform:translateX(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.105)}
+.tl-card h3{font-family:var(--display);font-size:clamp(19px,2vw,25px);font-weight:700;letter-spacing:-.6px;line-height:1.2;color:#fff}
+.tl-card .org{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-top:8px;color:var(--silver)}
+.tl-card .where{font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--dim);margin:8px 0 12px;text-transform:uppercase}
+.tl-card p{font-size:14px;color:var(--muted);line-height:1.75}
+@media (max-width:960px){
+  .tl-row{grid-template-columns:1fr;gap:12px}
+  .tl-date::before,.tl-date::after{display:none}
+  .yr-track{grid-template-columns:repeat(6,1fr);row-gap:12px}
+  .yr-stats{grid-template-columns:1fr 1fr}
+  .yearbar{padding:20px 16px}
+}
+.tl-row.now .tl-date span{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}
+.tl-row.now .tl-date::after{border-color:#fff;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+/* Journey on phones: compact pills (date, role, client) that drop down for the details */
+.tl-head,.tl-chev{display:none}
+@media (max-width:700px){
+  .tl{gap:10px}
+  .tl-row{gap:0}
+  .tl-date{display:none}
+  .tl-card{padding:14px 18px 14px 20px;border-radius:24px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s,box-shadow .3s}
+  .tl-card:hover{transform:none}
+  .tl-card.open{box-shadow:inset 0 0 0 1px var(--line-2)}
+  .tl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .tl-when{font-size:9px;font-weight:800;letter-spacing:1.2px;color:var(--dim)}
+  .tl-row.now .tl-when{color:#fff}
+  .tl-chev{display:grid;place-items:center;flex:none;width:28px;height:28px;margin:-4px -6px -4px 0;border-radius:50%;background:rgba(255,255,255,.06);color:#fff;transition:transform .35s var(--ease),background .3s}
+  .tl-chev svg{width:14px;height:14px}
+  .tl-card.open .tl-chev{transform:rotate(180deg);background:rgba(255,255,255,.14)}
+  .tl-card h3{font-size:17px;letter-spacing:-.3px}
+  .tl-card .org{font-size:9.5px;margin-top:5px;letter-spacing:1px;line-height:1.5}
+  .tl-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+  .tl-more>div{overflow:hidden;min-height:0}
+  .tl-card.open .tl-more{grid-template-rows:1fr}
+  .tl-card .where{margin:12px 0 8px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.1)}
+  .tl-card p{font-size:13px;line-height:1.65}
+  .tl-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+}
+
+/* Journey on phones v2: shorter pills + scroll animation */
+.tl-rail,.tl-card .org-m{display:none}
+@media (max-width:700px){
+  .tl{gap:8px;padding-left:26px}
+  .tl-card>.org{display:none}
+  .tl-card .org-m{display:block;margin:12px 0 0;padding-top:12px;border-top:1px dashed rgba(255,255,255,.1)}
+  .tl-card .where{margin:6px 0 8px;padding-top:0;border-top:0}
+  .tl-card{padding:11px 14px 11px 16px;border-radius:20px;position:relative}
+  .tl-head{margin-bottom:3px}
+  .tl-card h3{font-size:15.5px;line-height:1.22}
+  .tl-head{position:relative;z-index:1}
+  .tl-chev{width:26px;height:26px;margin:0 -4px 0 0}
+  /* rail with a fill that follows the scroll */
+  .tl-rail{display:block;position:absolute;left:8px;top:18px;bottom:18px;width:2px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}
+  .tl-rail i{position:absolute;inset:0;transform-origin:50% 0;transform:scaleY(0);background:linear-gradient(#fff,rgba(255,255,255,.35));will-change:transform}
+  /* a dot per entry on the rail */
+  .tl-row::before{content:"";position:absolute;left:-23px;top:20px;width:8px;height:8px;border-radius:50%;background:#0a0a0b;
+    box-shadow:0 0 0 2px rgba(255,255,255,.18);transition:background .35s,box-shadow .35s,transform .35s var(--ease)}
+  .tl-row.lit::before{background:#fff;box-shadow:0 0 0 2px #fff,0 0 12px rgba(255,255,255,.5)}
+  .tl-row.focus::before{transform:scale(1.35)}
+  .tl-row.focus .tl-card{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 14px 30px rgba(0,0,0,.45);background:linear-gradient(165deg,#1b1b1e,#0f0f11)}
+  .tl-row .tl-card{transition:background .4s,box-shadow .4s}
+  /* entrance: each pill swings in from alternating sides as it scrolls into view */
+  .tl-row.reveal{opacity:0;transform:translate3d(calc(var(--k,1) * 34px),18px,0) rotate(calc(var(--k,1) * 2.5deg)) scale(.94);
+    transform-origin:calc(50% - var(--k,1) * 50%) 50%;
+    transition:opacity .6s ease,transform .8s cubic-bezier(.2,.9,.25,1.15)}
+  .tl-row.reveal.in{opacity:1;transform:none}
+  .tl-row.reveal::before{transform:scale(0)}
+  .tl-row.reveal.in::before{transform:scale(1);transition-delay:.25s}
+  .tl-row.reveal.in.focus::before{transform:scale(1.35);transition-delay:0s}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+  .tl-row.reveal{transform:none;transition:opacity .3s}
+}
