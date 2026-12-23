@@ -10,12 +10,16 @@ import { reduce } from '../utils/motion.js'; // shared "less motion" check
   /* ---------- calm particle backdrop (30 fps, grey, no mouse effects) ---------- */
   const canvas = document.getElementById('heroCanvas');
   const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, parts = [];
+    let W = 0, H = 0, parts = [], fade = null;   // fade = the soft top and bottom edge
   const sizeCanvas = () => {
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // the soft edge from top (0) to bottom (1): alpha 0 = invisible, 1 = fully visible
+    fade = ctx.createLinearGradient(0, 0, 0, H);
+    [[0, 0], [.18, 1], [.7, 1], [.82, .6], [.88, .27], [.94, .07], [1, 0]]
+      .forEach(([at, a]) => fade.addColorStop(at, `rgba(0,0,0,${a})`));
     const n = Math.round(Math.min(60, Math.max(24, (W * H) / 26000)));
     parts = Array.from({ length: n }, () => ({
       x: Math.random() * W, y: Math.random() * H,
@@ -42,6 +46,10 @@ import { reduce } from '../utils/motion.js'; // shared "less motion" check
       }
     }
     ctx.fillStyle = 'rgba(255,255,255,.4)';
+        // keep the dots only where the fade is visible (this replaces the two CSS masks)
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';   // back to normal drawing
     for (const a of parts) { ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill(); }
   };
 
