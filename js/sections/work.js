@@ -127,8 +127,13 @@ import { reduce } from '../utils/motion.js'; // shared "less motion" check
         setTimeout(() => { after.src = b.dataset.src; tag.textContent = b.dataset.tag; after.classList.remove('swap'); }, 180);
       });
     }));
-    // preload the other version so switching is instant
-    ba.querySelectorAll('.ba-themes button').forEach((b) => { const i = new Image(); i.src = b.dataset.src; });
+        // preload the other version when the section is one screen away, so switching is instant
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;         // not close yet, keep waiting
+      near.disconnect();                     // close enough: stop watching
+      ba.querySelectorAll('.ba-themes button').forEach((b) => { const i = new Image(); i.src = b.dataset.src; });
+    }, { rootMargin: '100% 0px' });
+    near.observe(pin);                       // watch the Work section
   });
 
   // focusing the slider or a button must never scroll the clipped wheel area itself
