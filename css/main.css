@@ -1,0 +1,18 @@
+/* setup: fonts, colours, resets. First, because everything builds on it */
+@import url("fonts.css");
+@import url("base.css");
+
+/* small parts used across the page */
+@import url("ui/nav.css");
+@import url("ui/buttons.css");
+
+/* one file per section; intro stays last, like before */
+@import url("sections/hero.css");
+@import url("sections/about.css");
+@import url("sections/warp.css");
+@import url("sections/work.css");
+@import url("sections/journey.css");
+@import url("sections/stack.css");
+@import url("sections/process.css");
+@import url("sections/contact.css");
+@import url("sections/intro.css");
