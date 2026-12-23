@@ -49,8 +49,8 @@ import { reduce } from '../utils/motion.js'; // shared "less motion" check
         // keep the dots only where the fade is visible (this replaces the two CSS masks)
     ctx.globalCompositeOperation = 'destination-in';
     ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'source-over';   // back to normal drawing
     for (const a of parts) { ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalCompositeOperation = 'source-over';   // back to normal drawing
   };
 
   /* ---------- "I build …" rotator (the one text animation we keep) ---------- */
