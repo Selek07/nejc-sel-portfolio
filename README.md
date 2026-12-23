@@ -1,3 +1,8 @@
+# Nejc Šel · Portfolio
+
+Personal portfolio: 3D web, drone, video and AI visual work.
+
+
 Plain HTML, CSS and JavaScript, built with Vite.
 
 - `npm install` installs the tools
