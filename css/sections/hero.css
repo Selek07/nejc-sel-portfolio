@@ -124,11 +124,12 @@
 @media (prefers-reduced-motion:reduce){.scroll-cue.shake .mouse,.scroll-cue.shake span:last-child{animation:none}}
 /* access pass on the lanyard: no repeated name, just role + studio mark */
 .id-label{font-size:9px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted)}
-.id-mark{position:relative;display:grid;place-items:center;height:118px;margin:22px 0 18px;border-radius:14px;color:#e4e4e7;
+.id-mark{position:relative;display:grid;place-items:center;height:96px;margin:16px 0 14px;border-radius:14px;color:#e4e4e7;
   background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 6px,transparent 6px 12px),#141416;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .id-mark svg{width:58%;height:auto}
 .id-name{line-height:1.12}
 @media (max-width:960px){.id-mark{height:84px;margin:14px 0 12px}.id-foot{display:none}}
+@media (min-width:961px) and (max-width:1100px){.id-mark{height:72px;margin:12px 0}}   /* smaller badge: a lower logo box leaves room for the barcode */
 .hero-orbs{filter:none}                                   /* the gradients are already soft; no full-screen blur layer */
 .ax-dust,#heroCanvas,#warp{contain:layout paint}
 /* phones: the welcome -> hero step uses native snapping, so it never fights finger momentum */
