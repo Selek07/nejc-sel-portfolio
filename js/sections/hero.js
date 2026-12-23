@@ -1,57 +1,11 @@
-// Hero: a calm particle backdrop, the "I build …" word rotator,
+// Hero: the "I build …" word rotator,
 // and a lanyard ID badge that only moves when you touch it.
 import { reduce } from '../utils/motion.js'; // shared "less motion" check
 (() => {
   const hero = document.getElementById('hero');
   if (!hero) return;
   let heroVisible = true;
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) { wake(); startParticles(); } }, { threshold: 0 }).observe(hero);
-
-  /* ---------- calm particle backdrop (30 fps, grey, no mouse effects) ---------- */
-  const canvas = document.getElementById('heroCanvas');
-  const ctx = canvas.getContext('2d');
-    let W = 0, H = 0, parts = [], fade = null;   // fade = the soft top and bottom edge
-  const sizeCanvas = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    W = hero.clientWidth; H = hero.clientHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        // the soft edge from top (0) to bottom (1): alpha 0 = invisible, 1 = fully visible
-    fade = ctx.createLinearGradient(0, 0, 0, H);
-    [[0, 0], [.18, 1], [.7, 1], [.82, .6], [.88, .27], [.94, .07], [1, 0]]
-      .forEach(([at, a]) => fade.addColorStop(at, `rgba(0,0,0,${a})`));
-    const n = Math.round(Math.min(60, Math.max(24, (W * H) / 26000)));
-    parts = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12, r: Math.random() * 1.1 + .4,
-    }));
-  };
-  const LINK = 120;
-  const drawParticles = () => {
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = .5;
-    for (const a of parts) {
-      a.x += a.vx; a.y += a.vy;
-      if (a.x < -10) a.x = W + 10; else if (a.x > W + 10) a.x = -10;
-      if (a.y < -10) a.y = H + 10; else if (a.y > H + 10) a.y = -10;
-    }
-    for (let i = 0; i < parts.length; i++) {
-      const a = parts[i];
-      for (let j = i + 1; j < parts.length; j++) {
-        const b = parts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-        if (d2 < LINK * LINK) {
-          ctx.strokeStyle = `rgba(255,255,255,${((1 - Math.sqrt(d2) / LINK) * .09).toFixed(3)})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-    }
-    ctx.fillStyle = 'rgba(255,255,255,.4)';
-        // keep the dots only where the fade is visible (this replaces the two CSS masks)
-    ctx.globalCompositeOperation = 'destination-in';
-    ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
-    for (const a of parts) { ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill(); }
-    ctx.globalCompositeOperation = 'source-over';   // back to normal drawing
-  };
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) { wake(); } }, { threshold: 0 }).observe(hero);
 
   /* ---------- "I build …" rotator (the one text animation we keep) ---------- */
   const words = ['3D websites', 'web tools', 'drone films', 'AI visuals', 'brand systems'];
@@ -168,16 +122,7 @@ import { reduce } from '../utils/motion.js'; // shared "less motion" check
     if (path !== lastPath) { strap.setAttribute('d', path); strapEdge.setAttribute('d', path); lastPath = path; }
   };
 
-  /* ---------- loops: particles at 30 fps; badge physics only while it moves ---------- */
-  let lastP = 0, pRaf = 0;
-  const particleLoop = (t) => {
-    pRaf = 0;
-    if (!heroVisible || document.hidden) return;          // sleeps off-screen; the observer wakes it
-    if (t - lastP > 33) { drawParticles(); lastP = t; }
-    pRaf = requestAnimationFrame(particleLoop);
-  };
-  function startParticles() { if (!reduce && !pRaf) pRaf = requestAnimationFrame(particleLoop); }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && heroVisible) startParticles(); });
+  /* ---------- loop: badge physics only while it moves ---------- */
 
   let raf = 0, last = 0, acc = 0;
   const STEP = 1 / 120;
@@ -204,7 +149,6 @@ import { reduce } from '../utils/motion.js'; // shared "less motion" check
     raf = requestAnimationFrame(badgeLoop);
   }
 
-  sizeCanvas(); measureStage(); render(); placeHint();
-  addEventListener('resize', () => { sizeCanvas(); measureStage(); render(); if (S.asleep) placeHint(); });
-  if (!reduce) startParticles(); else drawParticles();
+  measureStage(); render(); placeHint();
+  addEventListener('resize', () => { measureStage(); render(); if (S.asleep) placeHint(); });
 })();

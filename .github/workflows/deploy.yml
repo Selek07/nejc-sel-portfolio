@@ -20,11 +20,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    # links the finished deploy to your live site
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # job 1: build the site and upload it
+  build:
     # a fresh Linux computer at GitHub
     runs-on: ubuntu-latest
     steps:
@@ -51,7 +48,16 @@ jobs:
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: './dist'
-      # put it online
+
+  # job 2: put it online; it starts only when job 1 has finished
+  deploy:
+    needs: build
+    # links the finished deploy to your live site
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
