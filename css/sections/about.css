@@ -67,7 +67,7 @@
 /* soft frosted-glass panel behind the About text, so it lifts off the light-beam image */
 .ax-content{width:min(660px,calc(100vw - 32px));padding:34px 36px 30px;border-radius:26px;
   background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
-  -webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);
+  backdrop-filter:blur(16px) saturate(120%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.45)}
 .ax-content .about-title{margin-top:12px}
 @media (max-width:700px){.ax-content{left:16px;padding:22px 20px 18px;border-radius:20px}}

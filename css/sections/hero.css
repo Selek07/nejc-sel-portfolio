@@ -43,8 +43,7 @@
 .hero-stats b{display:block;font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-1px;color:#fff}
 .hero-stats small{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
 
-  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.16) 12%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.16) 88%,transparent 100%)}
-.ring{fill:none;stroke:#d4d4d8;stroke-width:3}
+  
 .ring-shadow{fill:none;stroke:rgba(0,0,0,.6);stroke-width:4}
 .ring-clamp{fill:#2a2a2e;stroke:rgba(255,255,255,.25);stroke-width:1;transform:translateY(-1px)}
 

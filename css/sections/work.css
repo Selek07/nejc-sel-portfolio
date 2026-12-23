@@ -124,7 +124,7 @@
 .wk-card.front .ba-tag,.wk-card.front .ba-handle,.wk-card.front .ba::after,.wk-card.front .ba-themes{opacity:1}
 .wk-card .ba::after{box-shadow:0 0 14px rgba(0,0,0,.45)}
 .ba-themes{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:99px;
-  background:rgba(10,10,11,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  background:rgba(10,10,11,.62);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .ba-themes button{font:800 10px/1 inherit;font-family:inherit;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.7);
   padding:8px 13px;border-radius:99px;border:0;background:transparent;cursor:pointer;transition:background .25s,color .25s}
 .ba-themes button:hover{color:#fff}
