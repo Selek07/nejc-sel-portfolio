@@ -82,5 +82,5 @@
 @media (max-height:860px){.ax-p2{display:none}}
 @media (max-height:700px){.ax-facts div:nth-child(n+3){display:none}}
 @media (max-width:700px){.ax-content{left:16px;translate:0 -50%;top:calc(50% + 34px)}}
-.ax-dust,#heroCanvas,#warp{contain:layout paint}
+.ax-dust,#warp{contain:layout paint}
 .ax-sticky,.wk-sticky{contain:layout paint}
