@@ -1,0 +1,57 @@
+# the name you see in the Actions tab
+name: Deploy to GitHub Pages
+
+# when it runs: on every push to main (a merge counts too)
+on:
+  push:
+    branches: ['main']
+  # adds a "Run workflow" button, so you can also start it by hand
+  workflow_dispatch:
+
+# what it may do: read the code and publish to Pages, nothing else
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# only one deploy at a time; a newer push cancels the older one
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # links the finished deploy to your live site
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # a fresh Linux computer at GitHub
+    runs-on: ubuntu-latest
+    steps:
+      # download your repo onto that computer
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # install Node and keep npm downloads for next time
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: 'npm'
+      # install the exact versions from package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      # make the dist/ folder, same as on your Mac
+      - name: Build
+        run: npm run build
+      # get the Pages settings
+      - name: Setup Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # pack only dist/
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: './dist'
+      # put it online
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,5 +1,7 @@
-# Nejc Šel · Portfolio
+Plain HTML, CSS and JavaScript, built with Vite.
 
-Personal portfolio: 3D web, drone, video and AI visual work.
+- `npm install` installs the tools
+- `npm run dev` starts the local server
+- `npm run build` makes the finished site in `dist/`
 
-Plain HTML, CSS and JavaScript, with no build step. Open `index.html` through any static server, or publish the folder as is with GitHub Pages.
+Every push to `main` is built and published by GitHub Actions.
